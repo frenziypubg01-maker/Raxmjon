@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kundalik — FRENZIY</title>
+    <style>
+        :root {
+            --bg: #0c0f17;
+            --surface: #151b28;
+            --surface-2: #1c2436;
+            --text: #f3f6fc;
+            --muted: #9aa7bd;
+            --accent: #6366f1;
+            --accent-2: #22d3ee;
+            --border: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.22), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.14), transparent 35%),
+                var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+            background: rgba(12, 15, 23, 0.78);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.02em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--accent-2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font: inherit;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        nav button:hover {
+            color: var(--text);
+            background: var(--surface);
+            transform: translateY(-1px);
+        }
+
+        nav button.active {
+            color: var(--text);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(34, 211, 238, 0.16));
+            border-color: rgba(99, 102, 241, 0.55);
+        }
+
+        main {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 36px 20px 64px;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes floatUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anim {
+            animation: floatUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .delay-1 { animation-delay: 0.08s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.24s; }
+
+        .hero {
+            background: linear-gradient(145deg, var(--surface), var(--surface-2));
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 36px 32px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--accent-2);
+            background: rgba(34, 211, 238, 0.12);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            line-height: 1.15;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 60ch;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .card h2, .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.15rem;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.82rem;
+            color: #c7d2fe;
+            background: rgba(99, 102, 241, 0.18);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .todo-form {
+            display: flex;
+            gap: 10px;
+            margin: 18px 0 16px;
+            flex-wrap: wrap;
+        }
+
+        .todo-form input {
+            flex: 1 1 220px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font: inherit;
+            outline: none;
+        }
+
+        .todo-form input:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent), #4f46e5);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .todo-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 16px;
+        }
+
+        .todo-item.done span {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .todo-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .del-btn {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .del-btn:hover {
+            color: #fca5a5;
+            border-color: rgba(248, 113, 113, 0.45);
+        }
+
+        footer {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim, .card, nav button, .btn {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <a class="brand" href="#home" data-tab="home">kundalik<span>.</span></a>
+            <nav aria-label="Asosiy menyu">
+                <ul>
+                    <li><button class="active" data-tab="home">Bosh sahifa</button></li>
+                    <li><button data-tab="jadval">jadval</button></li>
+                    <li><button data-tab="push">push</button></li>
+                    <li><button data-tab="account">32748180734</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="view-home" class="view active">
+            <div class="hero anim">
+                <span class="tag">FRENZIY · Kundalik HUB</span>
+                <h1>Tez, toza va ishlaydigan kundalik</h1>
+                <p>Dars jadvali, kundalik mashqlar va vazifalar bitta joyda. Brauzer xotirasida (`localStorage`) saqlanadi — sahifani yopsangiz ham o‘chmaydi.</p>
+            </div>
+            <div class="grid">
+                <div class="card anim delay-1">
+                    <h2>jadval</h2>
+                    <p>Asosiy yo‘nalish: matem. Haftalik dars va tayyorgarlik tartibi.</p>
+                    <span class="badge">matem</span>
+                </div>
+                <div class="card anim delay-2">
+                    <h2>push</h2>
+                    <p>Kundalik sur’at va mashqlar — tez natija uchun nazorat ro‘yxati.</p>
+                    <span class="badge">matem</span>
+                </div>
+                <div class="card anim delay-3">
+                    <h2>32748180734</h2>
+                    <p>Aloqa: frenziyusiiiiiiigfs@gmail.com</p>
+                    <span class="badge">Profil ID</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-jadval" class="view">
+            <div class="hero anim">
+                <span class="tag">matem</span>
+                <h1>jadval</h1>
+                <p>Bugungi va haftalik dars rejangiz.</p>
+            </div>
+            <div class="grid">
+                <div class="card anim delay-1">
+                    <h3>Algebra va matematika</h3>
+                    <p>Misollar tahlili, formula takrorlash va uy vazifasi.</p>
+                    <span class="badge">09:00 – 10:30</span>
+                </div>
+                <div class="card anim delay-2">
+                    <h3>Amaliy mashq</h3>
+                    <p>Testlar ishlash va xatolar ustida ishlash.</p>
+                    <span class="badge">16:00 – 17:00</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-push" class="view">
+            <div class="hero anim">
+                <span class="tag">matem</span>
+                <h1>push</h1>
+                <p>Vazifa qo‘shing, ustiga bosib bajaring — hammasi saqlanadi.</p>
+            </div>
+            <form class="todo-form anim delay-1" id="todoForm">
+                <input id="todoInput" type="text" placeholder="Yangi vazifa yozing (masalan: 20 ta tenglama)..." required>
+                <button class="btn" type="submit">Qo‘shish</button>
+            </form>
+            <ul class="todo-list anim delay-2" id="todoList"></ul>
+        </section>
+
+        <section id="view-account" class="view">
+            <div class="hero anim">
+                <span class="tag">Profil</span>
+                <h1>32748180734</h1>
+                <p>Email: <strong>frenziyusiiiiiiigfs@gmail.com</strong></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>kundalik · Rahimjon</span>
+        <span>frenziyusiiiiiiigfs@gmail.com</span>
+    </footer>
+
+    <script>
+        const buttons = document.querySelectorAll("nav button[data-tab], .brand[data-tab]");
+        const views = document.querySelectorAll(".view");
+
+        function openTab(tab) {
+            views.forEach(v => v.classList.remove("active"));
+            document.querySelectorAll("nav button[data-tab]").forEach(b => b.classList.remove("active"));
+
+            const target = document.getElementById("view-" + tab) || document.getElementById("view-home");
+            target.classList.add("active");
+            target.querySelectorAll(".anim").forEach(el => {
+                el.style.animation = "none";
+                el.offsetHeight;
+                el.style.animation = "";
+            });
+
+            const activeBtn = document.querySelector(`nav button[data-tab="${tab}"]`);
+            if (activeBtn) activeBtn.classList.add("active");
+        }
+
+        buttons.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                openTab(btn.dataset.tab);
+            });
+        });
+
+        const STORAGE_KEY = "kundalik_push_items_v1";
+        const form = document.getElementById("todoForm");
+        const input = document.getElementById("todoInput");
+        const list = document.getElementById("todoList");
+
+        let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [
+            { text: "Matem: 15 ta misol ishlash", done: false },
+            { text: "Kundalik sahifani tekshirish", done: true }
+        ];
+
+        function saveAndRender() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            list.innerHTML = "";
+            items.forEach((item, idx) => {
+                const li = document.createElement("li");
+                li.className = "todo-item" + (item.done ? " done" : "");
+
+                const left = document.createElement("label");
+                left.className = "todo-left";
+                const cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.checked = item.done;
+                cb.addEventListener("change", () => {
+                    items[idx].done = cb.checked;
+                    saveAndRender();
+                });
+
+                const span = document.createElement("span");
+                span.textContent = item.text;
+                left.append(cb, span);
+
+                const del = document.createElement("button");
+                del.className = "del-btn";
+                del.type = "button";
+                del.textContent = "O‘chirish";
+                del.addEventListener("click", () => {
+                    items.splice(idx, 1);
+                    saveAndRender();
+                });
+
+                li.append(left, del);
+                list.appendChild(li);
+            });
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+            items.unshift({ text, done: false });
+            input.value = "";
+            saveAndRender();
+        });
+
+        saveAndRender();
+    </script>
+</body>
+</html>
